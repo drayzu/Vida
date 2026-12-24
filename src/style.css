@@ -1,0 +1,19 @@
+:root { --ink: #ece7db; --accent: #ffc4a3; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #000; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { color: var(--ink); font-family: 'Geist Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+#scene, #placa { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#placa { pointer-events: none; }
+body.is-cap #scene, body.is-cap #placa { object-fit: contain; background: #000; }
+body.is-cap #placa { background: none; }
+#spacer { position: relative; pointer-events: none; }
+
+/* Pasarla: the only button the piece has of its own. */
+.pasala { position: fixed; left: 50%; bottom: 11vh; translate: -50% 0; z-index: 21; display: grid; justify-items: center; gap: 12px; opacity: 0; pointer-events: none; transition: opacity 1.2s; }
+.pasala.is-in { opacity: 1; pointer-events: auto; }
+.pasala button { font: italic 25px 'Instrument Serif', serif; color: #160c07; background: var(--accent); border: 0; border-radius: 999px; padding: 11px 34px 13px; cursor: pointer; box-shadow: 0 0 44px rgba(255, 170, 120, 0.42); transition: box-shadow 0.4s, transform 0.4s; }
+.pasala button:hover { box-shadow: 0 0 70px rgba(255, 180, 130, 0.75); transform: scale(1.03); }
+.pasala button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.pasala p { max-width: 330px; text-align: center; font-size: 13px; line-height: 1.5; color: rgba(236, 231, 219, 0.72); text-shadow: 0 0 12px #000; min-height: 39px; }
+.sin-gl { position: fixed; inset: 0; display: grid; place-items: center; padding: 32px; text-align: center; font: italic 24px 'Instrument Serif', serif; z-index: 30; background: #000; }

@@ -33,7 +33,7 @@ function guardar(): Plugin {
   };
 }
 
-// Vida: for now only the phase-0 studies (estudios/). Port 5207.
+// Vida. Port 5207. (The studies of the version before, estudios/index.html, open only in dev.)
 export default defineConfig({
   base: './',
   plugins: [guardar()],
@@ -41,7 +41,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        estudios: 'estudios/index.html',
+        main: 'index.html',
       },
     },
   },
