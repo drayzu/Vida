@@ -188,6 +188,7 @@ const marco = crearMarco({
     idioma: () => { const q = new URLSearchParams(location.search); q.set('lang', lang === 'es' ? 'en' : 'es'); q.set('p', meta.toFixed(1)); location.search = q.toString(); },
   },
 });
+marco.espera(listo);
 
 // Your hand: where it is, and how lately it moved.
 const raton = new THREE.Vector2(), ratonMeta = new THREE.Vector2();
@@ -346,6 +347,8 @@ function bucle(now: number) {
   if (grabando) return;
   const dt = clamp((now - antes) / 1000, 0, 0.1);
   antes = now;
+  // (Nothing is drawn before its programs are ready: a single picture asked for too soon stops the page until all of them are.)
+  if (!compilado) { P = quieta ?? meta; requestAnimationFrame(bucle); return; }
   if (auto && compilado) {
     meta = Math.min(FIN, meta + dt * RITMO);
     scrollTo(0, meta * PX);
