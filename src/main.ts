@@ -106,7 +106,8 @@ const listo = (async () => {
   await Promise.all([lista, hornos]);
   while (faltan.size) await new Promise((r) => setTimeout(r, 40));
   rt.dispose();
-  await document.fonts.ready;
+  // (Asked for by name: a canvas does not wait for a letter it has never used.)
+  await Promise.all(['40px "Instrument Serif"', 'italic 40px "Instrument Serif"', '500 16px "Geist Variable"', '500 11px "Geist Mono Variable"'].map((f) => document.fonts.load(f, 'aé¿·⁻¹²')));
   compilado = true;
 })();
 
