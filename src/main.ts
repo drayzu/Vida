@@ -16,7 +16,7 @@ import { SDF_CEREBRO } from './formas/siete';
 import { dibujar, FONT, hilo, ink, lamina, titulo, type Extra, type Reloj } from './placa';
 import { ROTULOS, UI, type Lang } from './textos';
 import { LAMINAS } from './laminas';
-import { crearMarco } from './marco/marco';
+import { crearMarco, idiomaInicial } from './marco/marco';
 import { sonido, escenaEn, sinNota } from './sonido';
 import mapaTierra from './texturas/2k_earth_daymap.jpg';
 import mapaNubes from './texturas/2k_earth_clouds.jpg';
@@ -34,7 +34,7 @@ const num = (k: string, d: number) => { const v = Number(params.get(k)); return 
 const capM = /^(\d+)x(\d+)$/.exec(params.get('cap') ?? '');
 const fijo = capM ? { w: +capM[1], h: +capM[2] } : null;
 if (fijo) document.body.classList.add('is-cap');
-const lang: Lang = params.get('lang') === 'en' ? 'en' : 'es';
+const lang: Lang = idiomaInicial();
 document.documentElement.lang = lang;
 const tactil = matchMedia('(pointer: coarse)').matches;
 const calma = matchMedia('(prefers-reduced-motion: reduce)');
