@@ -66,7 +66,12 @@ export function dibujar(g: G, u: number, W: number, H: number, P: number, lang: 
     g.globalAlpha = kr * o.k; g.font = FONT.serif(58 * u); g.fillStyle = ink();
     g.fillText(o.reloj.n, x, H - 72 * u);
     const w = g.measureText(o.reloj.n).width; g.font = FONT.serif(24 * u); g.fillStyle = ink(0.66);
-    if (o.reloj.u) g.fillText(o.reloj.u, x + w + 11 * u, H - 74 * u);
+    if (o.reloj.u) {
+      // (On a phone it must still fit beside the number.)
+      const cabe = W - x - 11 * u - (x + w), mide = g.measureText(o.reloj.u).width;
+      if (mide > cabe) g.font = FONT.serif(24 * u * Math.max(0.6, cabe / mide));
+      g.fillText(o.reloj.u, x + w + 11 * u, H - 74 * u);
+    }
     g.font = FONT.mono(10.5 * u); g.letterSpacing = `${1.2 * u}px`; g.fillStyle = ink(0.72); g.fillText(o.reloj.pie.toUpperCase(), x, H - 44 * u); g.letterSpacing = '0px';
   }
   // ---- Alone, in the middle.
